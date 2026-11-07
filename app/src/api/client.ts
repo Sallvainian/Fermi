@@ -9,8 +9,8 @@ export function createSupabase(env: SupabaseEnv): Supabase {
 
 let instance: Supabase | undefined;
 
-// The one client. Created on the first call, so code that never calls
-// Supabase (the shell today) never builds it or reads the environment.
+// The one client. Created on the first call, not at import; the shell's
+// first call is startAuth() in main.tsx, so the app builds it at startup.
 export function supabase(): Supabase {
   instance ??= createSupabase(supabaseEnv());
   return instance;

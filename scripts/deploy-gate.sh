@@ -26,6 +26,6 @@ if [ -n "$live" ] && [ "$live" = "$commit" ]; then
   echo "::notice::Commit $commit is already live; nothing to deploy." >&2
   echo "deploy=false"
 else
-  echo "The live update is '${live:-none}'; deploying $commit." >&2
+  echo "The live latest.json version is '${live:-missing or unreadable}'; deploying $commit." >&2
   echo "deploy=true"
 fi
