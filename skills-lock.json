@@ -6,8 +6,8 @@
       "ref": "dev",
       "sourceType": "github",
       "skillPath": "skills/core-tools/bmad/SKILL.md",
-      "computedHash": "6fecc8818752c5462e08e1e86853a3b17ea234f092fd708cdecc2cfa6004be31",
-      "commit": "e775ee90c145ea8a995cecd49aa57dbc40efc190"
+      "computedHash": "537e2c7723fc40c04db971d960abbdfb9b0168f8245070c44c3ab9fa400870b7",
+      "commit": "619667a2d97e9b2837d43db9de3326cc8e20bd97"
     },
     "bmad-advanced-elicitation": {
       "source": "bmad-code-org/BMAD-METHOD",
@@ -62,8 +62,8 @@
       "ref": "dev",
       "sourceType": "github",
       "skillPath": "skills/method/bmad-agent-ux-designer/SKILL.md",
-      "computedHash": "3795bf3881ea1b2282ee6106c45825c6a7d12417b6349f29bcaff1037d65c642",
-      "commit": "e775ee90c145ea8a995cecd49aa57dbc40efc190"
+      "computedHash": "9689a059754aefb9718d093aa3fec86e4d55dad7efb37fa19b2831bb1dd1e6f8",
+      "commit": "619667a2d97e9b2837d43db9de3326cc8e20bd97"
     },
     "bmad-brainstorming": {
       "source": "bmad-code-org/BMAD-METHOD",
@@ -313,8 +313,8 @@
       "ref": "dev",
       "sourceType": "github",
       "skillPath": "skills/method/bmod-method/SKILL.md",
-      "computedHash": "79d9d2a48f2b12d1a8d86f7f3f5faeaff2c0681fd7de60c6074a4bf0a23291b4",
-      "commit": "e775ee90c145ea8a995cecd49aa57dbc40efc190"
+      "computedHash": "d5071df2a2f30bc1e1581e00283e2fb6fe78487e8292536eb57f3e1fa5f184c0",
+      "commit": "619667a2d97e9b2837d43db9de3326cc8e20bd97"
     },
     "bmod-tea": {
       "source": "bmad-code-org/bmad-method-test-architecture-enterprise",
