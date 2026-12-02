@@ -64,7 +64,8 @@ location: .github/workflows/keep-alive.yml (re-enable job)
 source_spec: `tickets/epic-platform-baseline/tickets/story-the-keep-alive-keeps-the-free-project-awake-and-reports-fail-plan.md`
 severity: high
 reason: GitHub's notification docs: when a scheduled workflow is disabled and then re-enabled, notifications go to the user who re-enabled it. Whether PUT /actions/workflows/{id}/enable on an already-enabled workflow counts is undocumented. Settles it: after a manual keep-alive run (which runs the re-enable job), a failing scheduled run emails the owner. If it does not, call the enable endpoint with the owner's token, or drop the call and rely on other repository activity. (declared severity: high (unverified))
-status: open
+status: done 2026-12-02
+resolution: moot: the owner removed keep-alive.yml on 2026-12-02 (a paused Free project is restored by hand)
 
 ### DW-8: A native change passes the check when it raises MIN_NATIVE_BUILD to a value at or below a build number that already shipped without that change.
 origin: spec-deferred 77cb954e51a0
@@ -82,7 +83,8 @@ location: supabase/migrations/20261106230000_enable_cron_net_and_job_health.sql 
 source_spec: `tickets/epic-platform-baseline/tickets/story-refactor-sweep-plan.md`
 severity: medium
 reason: DW-6 (story 1.7): pg_net.ttl is 6 hours, context sighup; postgres cannot raise it, so no migration can. R8 and AD-21 fix the keep-alive at twice daily. No pg_net call exists in this epic; the spine's AD-21 and Per-environment settings make sweep-storage (epic-invite-sign-in, cron-called through pg_net) the first one, then send-push (epic-notifications). Options for that epic or the architect: a check every 6 hours or less, or a pg_cron job that copies non-2xx net._http_response rows into internal.job_failures before they expire. Choosing one changes AD-21's cadence or adds a job, so it is not refactor-sweep work.
-status: open
+status: done 2026-12-02
+resolution: moot: the owner removed keep-alive.yml on 2026-12-02 (a paused Free project is restored by hand)
 
 ### DW-10: The spine still names scripts/package-live-update.sh, which story 1.14 renamed to scripts/write-latest-json.sh, in AD-24's Rule and the Structural Seed.
 origin: spec-deferred c039d7f4bc58

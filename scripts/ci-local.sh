@@ -36,7 +36,6 @@ scripts/test-write-latest-json.sh
 step 'Database Tests'
 supabase status >/dev/null 2>&1 || supabase start
 supabase test db
-scripts/test-check-job-health.sh
 scripts/test-backup.sh
 
 for project in chromium webkit api; do

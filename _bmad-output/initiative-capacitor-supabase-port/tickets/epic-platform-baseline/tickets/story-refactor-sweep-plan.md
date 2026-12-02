@@ -3,7 +3,7 @@ title: 'Refactor sweep'
 type: chore
 ticket: '11'
 created: '2026-11-07'
-status: blocked
+status: done
 baseline_revision: '0cb49286c3076642c2df01e185d942cfcb5c9aec'
 route: oneshot
 route_source: auto
@@ -37,8 +37,6 @@ deferred:
     location: >-
       _bmad-output/initiative-capacitor-supabase-port/architecture-capacitor-supabase-port/architecture-capacitor-supabase-port.md (AD-24 Rule, Structural Seed); owner: the architect, through bmad-architecture
     severity: low
-blocked_at: "2026-11-07"
-blocked_reason: "awaiting operator: Leave Actions > Keep alive alone until its next scheduled run: a manual run reports the test row first, and it emails whoever started it.; In the hosted project's SQL editor (mzbblbgmrvcgvzxwhptm) run: insert into internal.job_failures (job, error_code) values ('dw7-check', 'manual_check');; Wait for the next scheduled Keep alive run (05:17 or 17:17 UTC). Confirm it is red with an error naming dw7-check, and that GitHub emailed the owner about it.; In the same SQL editor run: delete from internal.job_failures where job = 'dw7-check';; If the email reached the owner, set DW-7 in _bmad-output/initiative-capacitor-supabase-port/deferred-work.md to status: done 2026-11-<day>, with resolution: verified by the owner's scheduled-run check (story 1.11). If no email came, leave DW-7 open and file the fix as a new story: call the enable endpoint with the owner's token instead of github.token."
 ---
 
 <intent-contract>
