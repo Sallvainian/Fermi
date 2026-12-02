@@ -4,7 +4,9 @@ location: .github/workflows/deploy.yml
 source_spec: `tickets/epic-platform-baseline/tickets/story-the-empty-app-ships-to-workers-dev-from-a-push-to-main-plan.md`
 severity: medium
 reason: deploy.yml runs supabase link and db push only (no supabase config push, by the plan's Never list and the epic's R2 split). Whether hosted sign-up is currently on is UNVERIFIED; the migration's REVOKE does reach the hosted database. Settled by the story that adds the hosted Auth config push and its health-check assertion. (declared severity: medium (unverified))
-status: open
+status: done 2026-11-07
+resolution: resolved by story 1.11
+resolution-undo: 11284eb76cf76bf8329823f507a0bb2ae721b391cd150b09844fb01fcd2d67a5 2026-11-07 7374617475733a206f70656e
 
 ### DW-2: scripts/check-site.sh's failure branches (stale id, asset served as HTML, id missing from JS) have no automated test that runs regularly.
 origin: spec-deferred 88f426d3d365
@@ -52,7 +54,9 @@ location: supabase/migrations/20261106230000_enable_cron_net_and_job_health.sql 
 source_spec: `tickets/epic-platform-baseline/tickets/story-the-keep-alive-keeps-the-free-project-awake-and-reports-fail-plan.md`
 severity: medium
 reason: Local stack: show pg_net.ttl = 6 hours, context sighup; alter database / alter role ... set pg_net.ttl as postgres fail ("cannot be changed now"), so no migration can raise it. R8 and AD-21 fix the cadence at twice daily. Fix options for the owner or architect: check every 6 hours or less, or add a pg_cron job that copies non-2xx responses into internal.job_failures. No pg_net call exists until a later epic (sweep-storage, send-push) adds one.
-status: open
+status: done 2026-11-07
+resolution: resolved by story 1.11
+resolution-undo: 11284eb76cf76bf8329823f507a0bb2ae721b391cd150b09844fb01fcd2d67a5 2026-11-07 7374617475733a206f70656e
 
 ### DW-7: The monthly re-enable call made with github.token may make GitHub send failed scheduled-run emails to github-actions[bot] instead of the owner.
 origin: spec-deferred 7ec2def5483e
@@ -60,7 +64,8 @@ location: .github/workflows/keep-alive.yml (re-enable job)
 source_spec: `tickets/epic-platform-baseline/tickets/story-the-keep-alive-keeps-the-free-project-awake-and-reports-fail-plan.md`
 severity: high
 reason: GitHub's notification docs: when a scheduled workflow is disabled and then re-enabled, notifications go to the user who re-enabled it. Whether PUT /actions/workflows/{id}/enable on an already-enabled workflow counts is undocumented. Settles it: after a manual keep-alive run (which runs the re-enable job), a failing scheduled run emails the owner. If it does not, call the enable endpoint with the owner's token, or drop the call and rely on other repository activity. (declared severity: high (unverified))
-status: open
+status: done 2026-12-02
+resolution: moot: the owner removed keep-alive.yml on 2026-12-02 (a paused Free project is restored by hand)
 
 ### DW-8: A native change passes the check when it raises MIN_NATIVE_BUILD to a value at or below a build number that already shipped without that change.
 origin: spec-deferred 77cb954e51a0
@@ -71,3 +76,20 @@ reason: scripts/check-native-build.sh requires head MIN > base MIN and MIN <= ev
 status: done 2026-11-07
 resolution: resolved by story 1.14
 resolution-undo: 964154be8a61156e358332ef257c7aee437046507a857cf34ddc07459e4ad5ad 2026-11-07 7374617475733a206f70656e
+
+### DW-9: Carried from DW-6 to epic-invite-sign-in: a twice-daily keep-alive sees only the last 6 hours of pg_net responses, because pg_net deletes net._http_response rows after pg_net.ttl, so the first pg_net
+origin: spec-deferred af7ae231039e
+location: supabase/migrations/20261106230000_enable_cron_net_and_job_health.sql (http source of public.job_health); owner: epic-invite-sign-in, first pg_net call
+source_spec: `tickets/epic-platform-baseline/tickets/story-refactor-sweep-plan.md`
+severity: medium
+reason: DW-6 (story 1.7): pg_net.ttl is 6 hours, context sighup; postgres cannot raise it, so no migration can. R8 and AD-21 fix the keep-alive at twice daily. No pg_net call exists in this epic; the spine's AD-21 and Per-environment settings make sweep-storage (epic-invite-sign-in, cron-called through pg_net) the first one, then send-push (epic-notifications). Options for that epic or the architect: a check every 6 hours or less, or a pg_cron job that copies non-2xx net._http_response rows into internal.job_failures before they expire. Choosing one changes AD-21's cadence or adds a job, so it is not refactor-sweep work.
+status: done 2026-12-02
+resolution: moot: the owner removed keep-alive.yml on 2026-12-02 (a paused Free project is restored by hand)
+
+### DW-10: The spine still names scripts/package-live-update.sh, which story 1.14 renamed to scripts/write-latest-json.sh, in AD-24's Rule and the Structural Seed.
+origin: spec-deferred c039d7f4bc58
+location: _bmad-output/initiative-capacitor-supabase-port/architecture-capacitor-supabase-port/architecture-capacitor-supabase-port.md (AD-24 Rule, Structural Seed); owner: the architect, through
+source_spec: `tickets/epic-platform-baseline/tickets/story-refactor-sweep-plan.md`
+severity: low
+reason: architecture-capacitor-supabase-port.md lines 326, 330 and 419 name scripts/package-live-update.sh; the file is gone and scripts/write-latest-json.sh writes updates/latest.json. Stories 1.14 and 1.16 both left this for the architect (epic Decision 2026-11-07, "the spine's AD-24 and Structural Seed name the old path until the architect next amends them"). A build that reads the spine looks for a script that does not exist.
+status: open

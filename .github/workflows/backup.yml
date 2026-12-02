@@ -21,10 +21,10 @@
 # never hold a private key; the encryption round trip is proven by
 # scripts/test-backup.sh and by the owner's decrypt.
 #
-# No re-enable job, unlike keep-alive.yml: GitHub disables a schedule after 60
-# days without repository activity, but an enable call may redirect failure
-# emails away from the owner (keep-alive.yml's open question). A backup is a
-# reason to look at this workflow's runs from time to time.
+# No re-enable job: GitHub disables a schedule after 60 days without
+# repository activity, but an enable call may redirect failure emails away
+# from the owner. A backup is a reason to look at this workflow's runs from
+# time to time.
 #
 # Not part of Test Summary: this workflow reads a secret, which test.yml never
 # does (AD-23). scripts/test-backup.sh covers the three scripts in test.yml
